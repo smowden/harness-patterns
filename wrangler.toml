@@ -1,3 +1,7 @@
 name = "harness-patterns"
 compatibility_date = "2026-12-08"
-pages_build_output_dir = "./site/dist"
+
+[assets]
+directory = "./site/dist"
+html_handling = "drop-trailing-slash"
+not_found_handling = "404-page"

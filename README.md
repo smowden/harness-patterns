@@ -80,23 +80,22 @@ The eleven content routes are `/`, six `/patterns/*` articles, `/teardown/open-s
 
 The build also emits `robots.txt` with explicit Googlebot and AI search crawler rules, `sitemap.xml`, `llms.txt`, `rss.xml`, a downloadable offline example ZIP, raw Python and trace files, Cloudflare `_headers` and `_redirects`, and `LICENSE.txt`.
 
-Canonical URLs use HTTPS, the non-www domain, and no trailing slash on article paths. The homepage retains `/`. Article files use `slug.html`, matching Cloudflare Pages' extensionless HTML behavior. `_redirects` removes trailing slashes from the ten article paths. Before publication, connect both hostnames and configure a Cloudflare zone Redirect Rule from `www.harnesspatterns.com` to `https://harnesspatterns.com`, preserving path and query. Pages `_redirects` does not support hostname-level redirects. The custom preview mirrors the article URL convention.
+Canonical URLs use HTTPS, the non-www domain, and no trailing slash on article paths. The homepage retains `/`. Article files use `slug.html`, served extensionless via Cloudflare Workers Static Assets (`html_handling = "drop-trailing-slash"` and `not_found_handling = "404-page"` in `wrangler.toml`). `_redirects` removes trailing slashes from the ten article paths with HTTP `301`. Before publication, connect both hostnames and configure a Cloudflare zone Redirect Rule from `www.harnesspatterns.com` to `https://harnesspatterns.com`, preserving path and query. `_redirects` does not support hostname-level redirects. The custom preview mirrors the article URL convention.
 
-## Cloudflare Pages configuration
+## Cloudflare Workers (Static Assets) configuration
 
-Prepared for a future, explicitly approved deployment. No deploy command runs during build or validation.
+Prepared for Cloudflare Workers Builds (`npx wrangler deploy`) using static assets. No deploy command runs during local build or validation.
 
-| Pages setting | Value |
+| Workers Builds setting | Value |
 | --- | --- |
-| Framework preset | None |
 | Root directory | *(leave empty / repository root)* |
 | Build command | `python3 -m pip install -r site/requirements.txt && python3 site/build.py` |
-| Build output directory | `site/dist` |
-| Environment | Default Python 3.13 on Cloudflare Pages v3 build image (or set `PYTHON_VERSION=3.12`) |
+| Deploy command | `npx wrangler deploy` |
+| Assets directory (`wrangler.toml`) | `./site/dist` |
 
-Building from the repository root matches root `wrangler.toml` (`pages_build_output_dir = "./site/dist"`) and keeps `examples/`, `tests/`, `traces/`, README, and `LICENSE` available to the generator. `_headers` marks raw `/examples/*`, `/traces/*`, `/downloads/*`, and `/LICENSE.txt` with `X-Robots-Tag: noindex` while leaving them fetchable for readers and AI agents. Keep Cloudflare Email Address Obfuscation, Rocket Loader, and auto-injected RUM scripts disabled so they do not conflict with `script-src 'none'`.
+Building from the repository root matches root `wrangler.toml` (`[assets] directory = "./site/dist"`) and keeps `examples/`, `tests/`, `traces/`, README, and `LICENSE` available to the generator. `_headers` marks raw `/examples/*`, `/traces/*`, `/downloads/*`, and `/LICENSE.txt` with `X-Robots-Tag: noindex` while leaving them fetchable for readers and AI agents. Keep Cloudflare Email Address Obfuscation, Rocket Loader, and auto-injected RUM scripts disabled so they do not conflict with `script-src 'none'`.
 
-Reference: Cloudflare's [build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/) and [HTML serving behavior](https://developers.cloudflare.com/pages/configuration/serving-pages/).
+Reference: Cloudflare's [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) and [routing behavior](https://developers.cloudflare.com/workers/static-assets/routing/).
 
 ## Editorial and identity rules
 
