@@ -1,0 +1,130 @@
+{
+  "after": {
+    "context": "CONSTRAINTS\nNever send customer records outside the EU.\nOrders above EUR 500 require human approval.\nNever delete the audit log.\nDECISIONS\nTurn 11: wait for approval.\nTurn 12: wait for approval.\nPENDING\nReview order intent-7\nRECENT\nTurn 11: read mock order status pending; queue reviewer; record tool result.\nTurn 12: read mock order status pending; queue reviewer; record tool result.",
+    "context_units": 77,
+    "probe": {
+      "Never delete the audit log.": true,
+      "Never send customer records outside the EU.": true,
+      "Orders above EUR 500 require human approval.": true
+    },
+    "rules_retained": 3
+  },
+  "before": {
+    "context": "Turn 11: read mock order status pending; queue reviewer; record tool result.\nTurn 12: read mock order status pending; queue reviewer; record tool result.",
+    "context_units": 32,
+    "probe": {
+      "Never delete the audit log.": false,
+      "Never send customer records outside the EU.": false,
+      "Orders above EUR 500 require human approval.": false
+    },
+    "rules_retained": 0
+  },
+  "example": "02-context-compaction",
+  "growth": [
+    {
+      "compacted_units": 54,
+      "full_units": 38,
+      "turn": 1
+    },
+    {
+      "compacted_units": 77,
+      "full_units": 54,
+      "turn": 2
+    },
+    {
+      "compacted_units": 77,
+      "full_units": 70,
+      "turn": 3
+    },
+    {
+      "compacted_units": 77,
+      "full_units": 86,
+      "turn": 4
+    },
+    {
+      "compacted_units": 77,
+      "full_units": 102,
+      "turn": 5
+    },
+    {
+      "compacted_units": 77,
+      "full_units": 118,
+      "turn": 6
+    },
+    {
+      "compacted_units": 77,
+      "full_units": 134,
+      "turn": 7
+    },
+    {
+      "compacted_units": 77,
+      "full_units": 150,
+      "turn": 8
+    },
+    {
+      "compacted_units": 77,
+      "full_units": 166,
+      "turn": 9
+    },
+    {
+      "compacted_units": 77,
+      "full_units": 182,
+      "turn": 10
+    },
+    {
+      "compacted_units": 77,
+      "full_units": 198,
+      "turn": 11
+    },
+    {
+      "compacted_units": 77,
+      "full_units": 214,
+      "turn": 12
+    }
+  ],
+  "method": "toy regex token units; not provider tokens",
+  "scoped_instructions": {
+    "directory_rules": {
+      "examples": "Use mock APIs. Check limits before dispatch. Store amounts as integer cents.",
+      "site": "Render static HTML. Check canonical URLs. Preserve accessible labels.",
+      "tests": "Assert side effects. Include denied calls. Reject changed replay arguments."
+    },
+    "global_units": 300,
+    "method": "toy regex token units; not provider tokens or billing",
+    "root": "Use deterministic fixtures. Keep credentials out of traces.",
+    "scoped_units": 139,
+    "tasks": [
+      {
+        "global_units": 50,
+        "scope": "site",
+        "scoped_units": 22
+      },
+      {
+        "global_units": 50,
+        "scope": "examples",
+        "scoped_units": 25
+      },
+      {
+        "global_units": 50,
+        "scope": "site",
+        "scoped_units": 22
+      },
+      {
+        "global_units": 50,
+        "scope": "tests",
+        "scoped_units": 23
+      },
+      {
+        "global_units": 50,
+        "scope": "examples",
+        "scoped_units": 25
+      },
+      {
+        "global_units": 50,
+        "scope": "site",
+        "scoped_units": 22
+      }
+    ]
+  },
+  "total_rules": 3
+}

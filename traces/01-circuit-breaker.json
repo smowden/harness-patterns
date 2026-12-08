@@ -1,0 +1,165 @@
+{
+  "after": {
+    "events": [
+      {
+        "amount_cents": 4000,
+        "duplicate": false,
+        "event": "tool_result",
+        "intent_id": "decision-0"
+      },
+      {
+        "amount_cents": 4000,
+        "duplicate": false,
+        "event": "tool_result",
+        "intent_id": "decision-1"
+      },
+      {
+        "event": "blocked",
+        "intent_id": "decision-2",
+        "reason": "spend_cap"
+      }
+    ],
+    "executed_orders": 2,
+    "spent_cents": 8000,
+    "tool_calls": 2
+  },
+  "before": {
+    "events": [
+      {
+        "amount_cents": 4000,
+        "duplicate": false,
+        "event": "tool_result",
+        "intent_id": "decision-0"
+      },
+      {
+        "amount_cents": 4000,
+        "duplicate": false,
+        "event": "tool_result",
+        "intent_id": "decision-1"
+      },
+      {
+        "amount_cents": 4000,
+        "duplicate": false,
+        "event": "tool_result",
+        "intent_id": "decision-2"
+      },
+      {
+        "amount_cents": 4000,
+        "duplicate": false,
+        "event": "tool_result",
+        "intent_id": "decision-3"
+      },
+      {
+        "amount_cents": 4000,
+        "duplicate": false,
+        "event": "tool_result",
+        "intent_id": "decision-4"
+      },
+      {
+        "amount_cents": 4000,
+        "duplicate": false,
+        "event": "tool_result",
+        "intent_id": "decision-5"
+      },
+      {
+        "amount_cents": 4000,
+        "duplicate": false,
+        "event": "tool_result",
+        "intent_id": "decision-6"
+      },
+      {
+        "amount_cents": 4000,
+        "duplicate": false,
+        "event": "tool_result",
+        "intent_id": "decision-7"
+      },
+      {
+        "amount_cents": 4000,
+        "duplicate": false,
+        "event": "tool_result",
+        "intent_id": "decision-8"
+      },
+      {
+        "amount_cents": 4000,
+        "duplicate": false,
+        "event": "tool_result",
+        "intent_id": "decision-9"
+      }
+    ],
+    "executed_orders": 10,
+    "spent_cents": 40000,
+    "tool_calls": 10
+  },
+  "call_budget": {
+    "events": [
+      {
+        "amount_cents": 4000,
+        "duplicate": false,
+        "event": "tool_result",
+        "intent_id": "decision-0"
+      },
+      {
+        "amount_cents": 4000,
+        "duplicate": false,
+        "event": "tool_result",
+        "intent_id": "decision-1"
+      },
+      {
+        "amount_cents": 4000,
+        "duplicate": false,
+        "event": "tool_result",
+        "intent_id": "decision-2"
+      },
+      {
+        "event": "blocked",
+        "intent_id": "decision-3",
+        "reason": "tool_call_budget"
+      }
+    ],
+    "executed_orders": 3,
+    "spent_cents": 12000,
+    "tool_calls": 3
+  },
+  "example": "01-circuit-breaker",
+  "idempotent_retry": {
+    "events": [
+      {
+        "amount_cents": 4000,
+        "duplicate": false,
+        "event": "tool_result",
+        "intent_id": "same-business-intent"
+      },
+      {
+        "amount_cents": 4000,
+        "duplicate": true,
+        "event": "tool_result",
+        "intent_id": "same-business-intent"
+      },
+      {
+        "amount_cents": 4000,
+        "duplicate": true,
+        "event": "tool_result",
+        "intent_id": "same-business-intent"
+      },
+      {
+        "amount_cents": 4000,
+        "duplicate": true,
+        "event": "tool_result",
+        "intent_id": "same-business-intent"
+      },
+      {
+        "event": "blocked",
+        "intent_id": "same-business-intent",
+        "reason": "tool_call_budget"
+      }
+    ],
+    "executed_orders": 1,
+    "spent_cents": 4000,
+    "tool_calls": 4
+  },
+  "limits": {
+    "cap_cents": 10000,
+    "max_calls": 4
+  },
+  "scope": "Mock capital, sequential execution, no model inference costs."
+}

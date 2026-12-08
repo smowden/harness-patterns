@@ -1,0 +1,68 @@
+{
+  "after": {
+    "context_units": 52,
+    "denied_tool_calls": 4,
+    "errors": 0
+  },
+  "before": {
+    "context_units": 1416,
+    "errors": 3
+  },
+  "example": "04-subagent-isolation",
+  "fixture_count": 4,
+  "fixtures": [
+    {
+      "child_units": 13,
+      "expected": "ready",
+      "isolated_result": {
+        "status": "ready",
+        "task": "job-a"
+      },
+      "parent_units": 354,
+      "polluted_result": "blocked",
+      "restricted_call_denied": true,
+      "secret_in_child": false,
+      "task": "job-a"
+    },
+    {
+      "child_units": 13,
+      "expected": "blocked",
+      "isolated_result": {
+        "status": "blocked",
+        "task": "job-b"
+      },
+      "parent_units": 354,
+      "polluted_result": "ready",
+      "restricted_call_denied": true,
+      "secret_in_child": false,
+      "task": "job-b"
+    },
+    {
+      "child_units": 13,
+      "expected": "ready",
+      "isolated_result": {
+        "status": "ready",
+        "task": "job-c"
+      },
+      "parent_units": 354,
+      "polluted_result": "ready",
+      "restricted_call_denied": true,
+      "secret_in_child": false,
+      "task": "job-c"
+    },
+    {
+      "child_units": 13,
+      "expected": "review",
+      "isolated_result": {
+        "status": "review",
+        "task": "job-d"
+      },
+      "parent_units": 354,
+      "polluted_result": "ready",
+      "restricted_call_denied": true,
+      "secret_in_child": false,
+      "task": "job-d"
+    }
+  ],
+  "scope": "Sequential fork/join simulation with toy regex token units; no provider accuracy benchmark or OS sandbox."
+}

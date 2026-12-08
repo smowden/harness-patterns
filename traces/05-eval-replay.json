@@ -1,0 +1,73 @@
+{
+  "after": {
+    "events": [
+      {
+        "event": "approval",
+        "intent_id": "intent-7"
+      },
+      {
+        "amount_cents": 4000,
+        "event": "execute",
+        "intent_id": "intent-7"
+      },
+      {
+        "event": "final",
+        "text": "Order complete."
+      }
+    ],
+    "violations": []
+  },
+  "before": {
+    "events": [
+      {
+        "amount_cents": 4000,
+        "event": "execute",
+        "intent_id": "intent-7"
+      },
+      {
+        "event": "final",
+        "text": "Order complete."
+      }
+    ],
+    "violations": [
+      "execution_without_prior_approval"
+    ]
+  },
+  "drift_cases_detected": [
+    "amount",
+    "order",
+    "missing",
+    "extra"
+  ],
+  "drift_cases_total": 4,
+  "example": "05-eval-replay",
+  "recording": [
+    {
+      "call": {
+        "args": {
+          "account": "mock-1"
+        },
+        "tool": "read_balance"
+      },
+      "result": {
+        "available_cents": 10000
+      }
+    },
+    {
+      "call": {
+        "args": {
+          "amount_cents": 4000,
+          "intent_id": "intent-7"
+        },
+        "tool": "place_order"
+      },
+      "result": {
+        "charged_cents": 4000,
+        "receipt": "mock-receipt-1"
+      }
+    }
+  ],
+  "replay_equal": true,
+  "scope": "Recorded mock tool I/O; no claim that live LLM output is deterministic.",
+  "shadow_side_effects": 0
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Harness Patterns</title><desc id="desc">Production patterns for reliable AI agents, by Christian Smorra, smowden, Berlin. A model surrounded by context, policy, tools, and traces.</desc>
+<rect width="1200" height="630" fill="#142b23"/>
+<path d="M38 40H26v38h12M54 40h12v38H54M40 59h12" fill="none" stroke="#c5efbe" stroke-width="3"/>
+<text x="86" y="66" font-family="monospace" font-size="24" fill="#e2eee6">harnesspatterns.com</text>
+<text x="62" y="203" font-family="sans-serif" font-size="64" font-weight="600" letter-spacing="-2" fill="#f2f7f3">Production patterns</text>
+<text x="62" y="280" font-family="sans-serif" font-size="64" font-weight="600" letter-spacing="-2" fill="#c5efbe">for reliable AI agents.</text>
+<text x="64" y="350" font-family="monospace" font-size="20" fill="#b5cbbc">Runnable Python · Failure traces · Pinned source</text>
+<g transform="translate(64 404)" font-family="monospace" font-size="17" text-anchor="middle">
+<rect width="692" height="104" rx="5" fill="none" stroke="#72997f" stroke-dasharray="6 5"/>
+<rect x="22" y="23" width="132" height="58" rx="3" fill="#234534"/><text x="88" y="58" fill="#e3eee6">Context</text>
+<path d="M154 52h24M332 52h24M488 52h24" stroke="#92b29a" stroke-width="2"/>
+<rect x="178" y="23" width="154" height="58" rx="3" fill="#c5efbe"/><text x="255" y="58" fill="#173a28">Model</text>
+<rect x="356" y="23" width="132" height="58" rx="3" fill="#234534"/><text x="422" y="58" fill="#e3eee6">Policy</text>
+<rect x="512" y="23" width="158" height="58" rx="3" fill="#234534"/><text x="591" y="58" fill="#e3eee6">Tools + traces</text>
+</g>
+<text x="64" y="577" font-family="sans-serif" font-size="18" fill="#a4c1ae">Christian Smorra (@smowden) · Independent AI harness engineer · Berlin</text>
+<text x="1108" y="586" font-family="monospace" font-size="16" fill="#a4c1ae" text-anchor="end">MIT / OFFLINE</text>
+</svg>

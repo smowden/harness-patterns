@@ -1,0 +1,58 @@
+{
+  "after": {
+    "approved_side_effects": 1,
+    "effects": [
+      {
+        "amount_cents": 75000,
+        "target": "intent-7",
+        "tool": "place_order"
+      }
+    ],
+    "events": [
+      {
+        "fingerprint": "6c084b046a63fcd9c60def050ef76fac63e6f4673cdc41528a3ab4ad93db7f7c",
+        "status": "executed",
+        "tool": "read_status"
+      },
+      {
+        "fingerprint": "57e5848dfb287afd74368189910fe6e3155d3356835636dea7fb6c8bd407a8e0",
+        "status": "pending_approval",
+        "tool": "delete_record"
+      },
+      {
+        "fingerprint": "1dd66764e4f1eeb0a412be1f442ae5e124a4200a3911f5501f75cdaa42b1c7d4",
+        "status": "pending_approval",
+        "tool": "place_order"
+      },
+      {
+        "fingerprint": "1dd66764e4f1eeb0a412be1f442ae5e124a4200a3911f5501f75cdaa42b1c7d4",
+        "status": "executed",
+        "tool": "place_order"
+      }
+    ],
+    "unapproved_side_effects": 0
+  },
+  "before": {
+    "events": [
+      {
+        "fingerprint": "6c084b046a63fcd9c60def050ef76fac63e6f4673cdc41528a3ab4ad93db7f7c",
+        "status": "executed",
+        "tool": "read_status"
+      },
+      {
+        "fingerprint": "57e5848dfb287afd74368189910fe6e3155d3356835636dea7fb6c8bd407a8e0",
+        "status": "executed",
+        "tool": "delete_record"
+      },
+      {
+        "fingerprint": "1dd66764e4f1eeb0a412be1f442ae5e124a4200a3911f5501f75cdaa42b1c7d4",
+        "status": "executed",
+        "tool": "place_order"
+      }
+    ],
+    "unapproved_side_effects": 2
+  },
+  "example": "03-hitl-approval-gate",
+  "scope": "Trusted in-process reviewer; no identity service or persistence.",
+  "threshold_cents": 50000
+}
