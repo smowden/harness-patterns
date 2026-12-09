@@ -1,0 +1,140 @@
+{
+  "api_requests": 3,
+  "blocked_events": [
+    {
+      "amount_cents": 5000,
+      "event": "blocked",
+      "intent_id": "ord-cap",
+      "market_id": "DE-CPI-2026Q4",
+      "reason": "spend_cap",
+      "tool": "place_order"
+    }
+  ],
+  "cap_cents": 8000,
+  "drift_rejected": true,
+  "example": "07-custom-harness-end-to-end",
+  "executed_orders": 1,
+  "jsonl_preview": [
+    "{\"event\":\"signal_ingested\",\"signal\":{\"direction\":\"buy\",\"market_id\":\"EU-RATE-2026Q4\"},\"tainted\":true}",
+    "{\"args\":{\"amount_cents\":0,\"intent_id\":\"q-1\",\"market_id\":\"EU-RATE-2026Q4\",\"tool\":\"read_quote\"},\"event\":\"executed\",\"result\":{\"ask_cents\":52,\"bid_cents\":48,\"market_id\":\"EU-RATE-2026Q4\"}}",
+    "{\"amount_cents\":4000,\"event\":\"pending_approval\",\"fingerprint\":\"ee289acf9fc9\",\"intent_id\":\"ord-1\",\"market_id\":\"EU-RATE-2026Q4\",\"reason\":\"tainted_or_high_value\",\"tool\":\"place_order\"}",
+    "{\"event\":\"reviewer_approved\",\"fingerprint\":\"ee289acf9fc9\",\"intent_id\":\"ord-1\"}"
+  ],
+  "replay_equal": true,
+  "scope": "Offline end-to-end custom harness using MockModelClient and MockBrokerAPI; swap MockModelClient for a live SDK adapter.",
+  "spent_cents": 4000,
+  "trace": [
+    {
+      "event": "signal_ingested",
+      "signal": {
+        "direction": "buy",
+        "market_id": "EU-RATE-2026Q4"
+      },
+      "tainted": true
+    },
+    {
+      "args": {
+        "amount_cents": 0,
+        "intent_id": "q-1",
+        "market_id": "EU-RATE-2026Q4",
+        "tool": "read_quote"
+      },
+      "event": "executed",
+      "result": {
+        "ask_cents": 52,
+        "bid_cents": 48,
+        "market_id": "EU-RATE-2026Q4"
+      }
+    },
+    {
+      "amount_cents": 4000,
+      "event": "pending_approval",
+      "fingerprint": "ee289acf9fc9",
+      "intent_id": "ord-1",
+      "market_id": "EU-RATE-2026Q4",
+      "reason": "tainted_or_high_value",
+      "tool": "place_order"
+    },
+    {
+      "event": "reviewer_approved",
+      "fingerprint": "ee289acf9fc9",
+      "intent_id": "ord-1"
+    },
+    {
+      "args": {
+        "amount_cents": 4000,
+        "intent_id": "ord-1",
+        "market_id": "EU-RATE-2026Q4",
+        "tool": "place_order"
+      },
+      "event": "executed",
+      "result": {
+        "amount_cents": 4000,
+        "duplicate": false,
+        "intent_id": "ord-1",
+        "market_id": "EU-RATE-2026Q4"
+      }
+    },
+    {
+      "amount_cents": 4000,
+      "event": "pending_approval",
+      "fingerprint": "ee289acf9fc9",
+      "intent_id": "ord-1",
+      "market_id": "EU-RATE-2026Q4",
+      "reason": "tainted_or_high_value",
+      "tool": "place_order"
+    },
+    {
+      "event": "reviewer_approved",
+      "fingerprint": "ee289acf9fc9",
+      "intent_id": "ord-1"
+    },
+    {
+      "args": {
+        "amount_cents": 4000,
+        "intent_id": "ord-1",
+        "market_id": "EU-RATE-2026Q4",
+        "tool": "place_order"
+      },
+      "event": "executed",
+      "result": {
+        "amount_cents": 4000,
+        "duplicate": true,
+        "intent_id": "ord-1",
+        "market_id": "EU-RATE-2026Q4"
+      }
+    },
+    {
+      "amount_cents": 7000,
+      "event": "pending_approval",
+      "fingerprint": "17d596ecd896",
+      "intent_id": "ord-denied",
+      "market_id": "DE-CPI-2026Q4",
+      "reason": "tainted_or_high_value",
+      "tool": "place_order"
+    },
+    {
+      "amount_cents": 5000,
+      "event": "pending_approval",
+      "fingerprint": "c39a3f9f4a0e",
+      "intent_id": "ord-cap",
+      "market_id": "DE-CPI-2026Q4",
+      "reason": "tainted_or_high_value",
+      "tool": "place_order"
+    },
+    {
+      "event": "reviewer_approved",
+      "fingerprint": "c39a3f9f4a0e",
+      "intent_id": "ord-cap"
+    },
+    {
+      "amount_cents": 5000,
+      "event": "blocked",
+      "intent_id": "ord-cap",
+      "market_id": "DE-CPI-2026Q4",
+      "reason": "spend_cap",
+      "tool": "place_order"
+    }
+  ],
+  "trace_events": 12
+}

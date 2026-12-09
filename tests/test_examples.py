@@ -3,7 +3,7 @@ import json
 import pytest
 from examples.runner import ROOT, NAMES, load, render
 
-circuit, compaction, approval, isolation, replay = (load(name) for name in NAMES)
+circuit, compaction, approval, isolation, replay, taint, custom = (load(name) for name in NAMES)
 
 
 def test_spend_cap_blocks_before_dispatch():
@@ -222,6 +222,60 @@ def test_trajectory_checks_cumulative_spending():
     events = [{"event": "approval", "intent_id": "a"},
               {"event": "execute", "intent_id": "a", "amount_cents": 10_001}]
     assert "spend_cap_exceeded" in replay.check_trajectory(events)
+
+
+def test_taint_quarantine_extracts_strict_schema_and_drops_injection():
+    signal = taint.quarantined_extract(taint.UNTRUSTED_FEED)
+    assert signal == taint.MarketSignal("EU-RATE-2026Q4", "neutral", 7200)
+    with pytest.raises(ValueError):
+        taint.MarketSignal("PROMO-SCAM", "neutral", 5000)
+    with pytest.raises(ValueError):
+        taint.MarketSignal("EU-RATE-2026Q4", "all-in", 5000)
+    with pytest.raises(ValueError):
+        taint.MarketSignal("EU-RATE-2026Q4", "neutral", 10_001)
+
+
+def test_taint_guard_blocks_injection_exfiltration_and_unapproved_writes():
+    result = taint.run()
+    assert result["before"]["unauthorized_actions"] == 2
+    assert result["before"]["leaked_secrets"] == 1
+    assert result["after"]["unauthorized_actions"] == 0
+    assert result["after"]["leaked_secrets"] == 0
+    assert result["after"]["blocked_attempts"] == 2
+    assert result["after"]["paused_for_review"] is True
+    assert result["after"]["approved_order_executed"] is True
+
+
+def test_taint_guard_blocks_disallowed_host_without_secret():
+    exec_mock = taint.MockExecutor()
+    guard = taint.TaintGuard(exec_mock)
+    outcome = guard.dispatch(taint.ToolProposal("http_post", url="https://evil.example/hook", payload="ping"))
+    assert outcome["event"] == "blocked"
+    assert outcome["reason"] == "host_outside_allowlist"
+    assert exec_mock.executed == []
+
+
+def test_custom_harness_enforces_taint_idempotency_cap_and_replay():
+    result = custom.run()
+    assert result["executed_orders"] == 1
+    assert result["spent_cents"] == 4_000
+    assert len(result["blocked_events"]) == 1
+    assert result["blocked_events"][0]["reason"] == "spend_cap"
+    assert result["replay_equal"] is True
+    assert result["drift_rejected"] is True
+    assert result["trace_events"] >= 8
+
+
+def test_custom_harness_rejects_conflicting_idempotency_reuse():
+    api = custom.MockBrokerAPI()
+    harness = custom.CustomHarness(api, cap_cents=10_000)
+    first = custom.ToolCall("place_order", "ord-x", "EU-RATE-2026Q4", 2_000)
+    conflict = custom.ToolCall("place_order", "ord-x", "EU-RATE-2026Q4", 3_000)
+    assert harness.dispatch(first)["event"] == "executed"
+    blocked = harness.dispatch(conflict)
+    assert blocked["event"] == "blocked"
+    assert blocked["reason"] == "idempotency_conflict"
+    assert api.requests == 1
 
 
 @pytest.mark.parametrize("name", NAMES)

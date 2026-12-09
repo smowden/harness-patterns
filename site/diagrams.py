@@ -25,12 +25,16 @@ def line(x1, y1, x2, y2, dashed=False):
 
 DESCRIPTIONS = {
     "agent": "A model proposes an action. The surrounding harness assembles context, checks permissions and budgets, dispatches tools, records traces, and returns observations to the model.",
+    "loop": "Static cached prefix and append-only message history enter the LLM. Tool calls route through the dispatcher, steering queue, and stopping invariants before returning observations.",
     "breaker": "Model proposal passes through call and spend limits, then an idempotency check before execution. A rejected proposal halts before the tool API.",
+    "taint": "Untrusted feeds pass through a tool-less quarantined parser into a closed schema. Session taint marks privileged tools for allowlist checks, secret filtering, and human approval.",
     "compaction": "Trusted constraints are kept separately from historical observations. Structured compaction copies constraints, recent decisions, and pending work into the next context.",
     "instructions": "Session policy contains root AGENTS.md rules. The task adds only the applicable directory rules before assembling model context.",
     "approval": "Explore, plan, and propose lead to a pre-execution hook. Risky actions wait for a reviewer. Exact approval permits execution; denial returns to planning.",
     "isolation": "Parent task forks two child contexts with read-only tools. Typed child results join in the parent; privileged tools remain outside the children.",
     "replay": "Mock shadow run records calls and results. Policy assertions check the trajectory. Replay checks every call against the recording before returning stored results.",
+    "custom": "Unified custom harness pipeline connecting quarantined input parsing, taint tracking, spend and call limits, human approval gates, JSONL trace logging, and offline replay.",
+    "security": "Side-by-side security pipelines: Vercel deepsec runs Scan, Investigate, Revalidate, Enrich, and Export across parallel sandboxes; Anthropic's reference harness runs Threat Model, Hunt, Triage, Verify PoC, and Patch with canary checks.",
 }
 
 
@@ -40,7 +44,7 @@ def diagram(name):
         body += '<text class="diagram-label" x="52" y="91">HARNESS</text>'
         body += box(273, 119, 214, "Model", "proposes the next action", True, 76)
         body += box(52, 124, 180, "Context", "rules + working state")
-        body += box(528, 124, 180, "Policy", "limits + approvals")
+        body += box(528, 124, 180, "Policy", "limits + taint + HITL")
         body += line(232, 155, 273, 155) + line(487, 155, 528, 155)
         body += box(52, 258, 180, "Traces & evals", "record the trajectory")
         body += box(273, 258, 214, "Observations", "tool results + feedback")
@@ -49,11 +53,29 @@ def diagram(name):
         body += line(273, 289, 232, 289) + line(380, 258, 380, 195, True)
         body += '<text class="equation" x="380" y="32" text-anchor="middle">Agent = Model + Harness</text>'
         return svg(name, "Agent = Model + Harness", body, 382)
-    if name == "breaker":
-        body = box(24, 58, 158, "Proposal", "mock order") + box(222, 58, 145, "Budget", "calls + spend", True)
-        body += box(407, 58, 145, "Intent key", "deduplicate") + box(592, 58, 144, "Execute", "mock order API")
+    if name == "loop":
+        body = box(24, 34, 168, "Cached prefix", "system + tool defs", True)
+        body += box(228, 34, 154, "LLM call", "stream + stop reason")
+        body += box(418, 34, 160, "Dispatcher", "policy + limits + HITL", True)
+        body += box(614, 34, 122, "Tools", "run calls")
+        body += line(192, 65, 228, 65) + line(382, 65, 418, 65) + line(578, 65, 614, 65)
+        body += box(24, 160, 168, "Stop / compact", "budget or token cap")
+        body += box(228, 160, 154, "Steering queue", "operator interrupts")
+        body += box(418, 160, 318, "Append-only message log", "tool_result + trace event")
+        body += line(675, 96, 675, 160) + line(418, 191, 382, 191) + line(228, 191, 192, 191) + line(108, 160, 108, 96, True)
+    elif name == "breaker":
+        body = box(24, 58, 158, "Proposal", "tool call + args") + box(222, 58, 145, "Budget", "calls + spend", True)
+        body += box(407, 58, 145, "Intent key", "deduplicate") + box(592, 58, 144, "Execute", "tool API")
         body += line(182, 89, 222, 89) + line(367, 89, 407, 89) + line(552, 89, 592, 89)
         body += box(222, 170, 330, "Halt before side effect", "limit exceeded or conflicting intent") + line(294, 120, 294, 170, True)
+    elif name == "taint":
+        body = box(24, 34, 160, "Untrusted feed", "web / news / MCP")
+        body += box(216, 34, 164, "Quarantined parse", "tool-less schema", True)
+        body += box(412, 34, 156, "Tainted planner", "read-only default")
+        body += box(600, 34, 136, "Allowlist", "hosts + secrets", True)
+        body += line(184, 65, 216, 65) + line(380, 65, 412, 65) + line(568, 65, 600, 65)
+        body += box(216, 160, 352, "Human review on exact rawInput", "required before any privileged write or egress", True)
+        body += line(490, 96, 490, 160, True) + line(568, 191, 668, 191) + line(668, 191, 668, 96)
     elif name == "compaction":
         body = box(24, 34, 210, "Trusted constraints", "verbatim, never summarized", True)
         body += box(24, 150, 210, "History", "observations + decisions")
@@ -78,6 +100,29 @@ def diagram(name):
         body += box(278, 156, 200, "Child B", "task B + read_status", True) + box(570, 88, 166, "Join", "typed results")
         body += line(184, 119, 230, 119) + line(230, 57, 230, 187) + line(230, 57, 278, 57) + line(230, 187, 278, 187)
         body += line(478, 57, 524, 57) + line(478, 187, 524, 187) + line(524, 57, 524, 187) + line(524, 119, 570, 119)
+    elif name == "custom":
+        body = box(24, 34, 154, "1. Input", "quarantine + taint", True)
+        body += box(210, 34, 154, "2. Limits", "spend + call cap")
+        body += box(396, 34, 154, "3. Review", "exact HITL hash", True)
+        body += box(582, 34, 154, "4. Execute", "idempotent API")
+        body += line(178, 65, 210, 65) + line(364, 65, 396, 65) + line(550, 65, 582, 65)
+        body += box(140, 160, 224, "5. JSONL audit log", "policy + args + verdict")
+        body += box(404, 160, 224, "6. Offline replay", "reject drift in CI", True)
+        body += line(659, 96, 659, 130) + line(659, 130, 252, 130) + line(252, 130, 252, 160) + line(364, 191, 404, 191)
+    elif name == "security":
+        body = '<text class="diagram-label" x="24" y="28">VERCEL DEEPSEC (1,000+ SANDBOXES)</text>'
+        body += box(24, 42, 128, "Scan", "surface regex") + box(172, 42, 134, "Investigate", "data flow")
+        body += box(326, 42, 138, "Revalidate", "FP filter pass", True) + box(484, 42, 116, "Enrich", "git owners")
+        body += box(620, 42, 116, "Export", "PR / ticket")
+        for x in [152, 306, 464, 600]:
+            body += line(x, 73, x + 20, 73)
+        body += '<text class="diagram-label" x="24" y="148">ANTHROPIC DEFENDING CODE (MYTHOS REFERENCE HARNESS)</text>'
+        body += box(24, 162, 140, "Threat model", "human guided", True) + box(184, 162, 114, "Hunt", "vuln-scan")
+        body += box(318, 162, 124, "Triage", "canary evals") + box(462, 162, 140, "Verify PoC", "sandboxed", True)
+        body += box(622, 162, 114, "Patch", "checkpointed")
+        for x in [164, 298, 442, 602]:
+            body += line(x, 193, x + 20, 193)
+        return svg(name, DESCRIPTIONS[name], body, 252)
     else:
         body = box(24, 62, 160, "Shadow run", "fixture tools only") + box(218, 62, 160, "Recording", "calls + results", True)
         body += box(412, 62, 146, "Assertions", "ordered policy") + box(592, 62, 144, "Replay", "reject drift", True)

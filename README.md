@@ -14,6 +14,8 @@ python3 examples/02-context-compaction/example.py
 python3 examples/03-hitl-approval-gate/example.py
 python3 examples/04-subagent-isolation/example.py
 python3 examples/05-eval-replay/example.py
+python3 examples/06-prompt-injection-taint/example.py
+python3 examples/07-custom-harness-end-to-end/example.py
 python3 -m examples.runner --check
 ```
 
@@ -30,6 +32,8 @@ python3 -m examples.runner
 | [03-hitl-approval-gate](examples/03-hitl-approval-gate/example.py) | Pre-execution interception, exact-payload approval, one-use grants |
 | [04-subagent-isolation](examples/04-subagent-isolation/example.py) | Clean task context, restricted registry, typed fork/join results |
 | [05-eval-replay](examples/05-eval-replay/example.py) | Shadow recording, ordered trajectory assertions, argument/order drift rejection |
+| [06-prompt-injection-taint](examples/06-prompt-injection-taint/example.py) | Quarantined schema extraction, session taint downgrade, host/market allowlists, secret filtering |
+| [07-custom-harness-end-to-end](examples/07-custom-harness-end-to-end/example.py) | Unified custom harness wiring taint, spend/call caps, idempotency, HITL review, JSONL trace, and replay |
 
 [traces/SUMMARY.md](traces/SUMMARY.md) contains reproduced before/after results. Context sizes use a regex toy tokenizer, not a provider tokenizer or a billing estimate. Error rates describe four constructed mock fixtures. Capital is simulated in integer EUR cents; model inference spend is excluded. Workers execute sequentially, and the in-process example is not an OS sandbox. The ledger and approvals are not durable or concurrency safe. Live LLM determinism is not claimed.
 
@@ -68,19 +72,19 @@ If Chromium is already installed, pass `--executable /absolute/path/to/chrome`. 
 ## Site structure
 
 - `site/build.py`: static generation, schema, feeds, trace verification, deterministic example ZIP.
-- `site/content.py`: eleven pages of reference and engagement content.
-- `site/data.py`: routes, pattern metadata, exact pinned repository snapshot and source paths.
+- `site/content.py`, `site/pages_*.py`, `site/ui.py`: seventeen pages of foundations, patterns, teardowns, custom harness blueprints, and engagement content.
+- `site/data.py`: routes, pattern metadata, exact pinned OSS and security repository snapshots and source paths.
 - `site/diagrams.py`: accessible native SVG architecture diagrams and measured growth chart.
 - `site/assets/`: CSS, favicon, and local social image. No external asset requests.
 - `site/config.json`: confirmed public profiles, contact URL, optional published video ID.
 - `site/dist/`: generated output, intentionally ignored by Git.
-- `examples/`, `tests/`, `traces/`: offline demonstrations, policy assertions, reproduced recordings.
+- `examples/`, `tests/`, `traces/`: seven offline demonstrations, policy assertions, reproduced recordings.
 
-The eleven content routes are `/`, six `/patterns/*` articles, `/teardown/open-source-agent-harnesses`, `/guides/when-to-hire-an-agentic-engineer`, `/hire`, and `/about`. A utility `404.html` prevents an unknown route from becoming a homepage response.
+The seventeen content routes are `/`, three `/foundations/*` pillar guides, seven `/patterns/*` references, two `/teardown/*` source-code analyses, two `/guides/*` handbooks, `/hire`, and `/about`. A utility `404.html` prevents an unknown route from becoming a homepage response.
 
 The build also emits `robots.txt` with explicit Googlebot and AI search crawler rules, `sitemap.xml`, `llms.txt`, `rss.xml`, a downloadable offline example ZIP, raw Python and trace files, Cloudflare `_headers` and `_redirects`, and `LICENSE.txt`.
 
-Canonical URLs use HTTPS, the non-www domain, and no trailing slash on article paths. The homepage retains `/`. Article files use `slug.html`, served extensionless via Cloudflare Workers Static Assets (`html_handling = "drop-trailing-slash"` and `not_found_handling = "404-page"` in `wrangler.toml`). `_redirects` removes trailing slashes from the ten article paths with HTTP `301`. Before publication, connect both hostnames and configure a Cloudflare zone Redirect Rule from `www.harnesspatterns.com` to `https://harnesspatterns.com`, preserving path and query. `_redirects` does not support hostname-level redirects. The custom preview mirrors the article URL convention.
+Canonical URLs use HTTPS, the non-www domain, and no trailing slash on article paths. The homepage retains `/`. Article files use `slug.html`, served extensionless via Cloudflare Workers Static Assets (`html_handling = "drop-trailing-slash"` and `not_found_handling = "404-page"` in `wrangler.toml`). `_redirects` removes trailing slashes from the sixteen non-home paths with HTTP `301`. Before publication, connect both hostnames and configure a Cloudflare zone Redirect Rule from `www.harnesspatterns.com` to `https://harnesspatterns.com`, preserving path and query. `_redirects` does not support hostname-level redirects. The custom preview mirrors the article URL convention.
 
 ## Cloudflare Workers (Static Assets) configuration
 

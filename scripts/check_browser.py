@@ -64,7 +64,7 @@ def main():
                 assert first.evaluate('(el) => el === document.activeElement'), 'Skip link is not first in keyboard order'
                 first.press('Enter')
                 assert page.evaluate('location.hash') == '#main'
-                page.get_by_role('link', name='Explore the patterns', exact=True).click()
+                page.get_by_role('link', name='Browse 7 patterns', exact=True).click()
                 assert page.evaluate('location.hash') == '#catalog'
                 page.get_by_role('link', name='Circuit breakers & guardrails', exact=False).first.click()
                 assert urlsplit(page.url).path == '/patterns/circuit-breakers-and-guardrails'
